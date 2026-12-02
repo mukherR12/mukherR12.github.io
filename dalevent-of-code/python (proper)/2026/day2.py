@@ -10,21 +10,10 @@ key = {
     "v":6
 }
 
-ints = [key[x] for x in lines]
+ints = [1]+[key[x] for x in lines]
 
 p2ints = sorted(ints, key=lambda x:(x-2)%6+1, reverse=True)
 
 for part in [ints,p2ints]:
-    total=0
-    for i in range(len(part)):
-        if i>=1:
-            if (part[i]<=part[i-1]):
-                total += 6 + part[i] - part[i-1]
-            else:
-                total += part[i]-part[i-1]
-        else:
-            if part[i] == 1:
-                total += 6
-            else:
-                total += part[i]-1
+    total = sum((part[i] - part[i-1] - 1) % 6 + 1 for i in range(1,len(part)))
     print(total)
