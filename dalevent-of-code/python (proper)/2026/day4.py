@@ -3,9 +3,9 @@ from copy import deepcopy
 from collections import defaultdict
 
 with open("2026/inputs/day4.txt", "r") as file:
-    lines = ["".join([l.strip() for l in file.readlines()])]
-print(lines)
-
+    part1 = [l.strip() for l in file.readlines()]
+    part2 = ["".join(part1)]
+print(part2)
 def check(lst):
     d = defaultdict(set)
     for x in lst:
@@ -30,8 +30,12 @@ def findminrepeats(string:list):
             return i
     return -1
 
-sum = 0
-for line in tqdm(lines):
-    sum += findminrepeats(list(line))
+p1sum = 0
+p2sum = 0
+for line in tqdm(part1):
+    p1sum += findminrepeats(list(line))
 
-print(sum)
+for line in tqdm(part2):
+    p2sum += findminrepeats(list(line))
+
+print(p1sum,p2sum)
